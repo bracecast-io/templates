@@ -1,0 +1,99 @@
+# Azure DevOps: the same flow as .github/workflows. On a pull request, validate and dry-run against test. On merge to
+# main, import into test and publish, then into production once the bracecast-production environment's approvers say
+# yes. Sign-in is workload identity federation through an Azure Resource Manager service connection, so no secret is
+# stored; the CLI takes the Azure CLI's sign-in (BRC_AZURE_CLI=1) inside AzureCLI@2.
+#
+# Set up (README.md): service connections bracecast-test and bracecast-production, each with its own app registration
+# (the production one with approvals and a main-only branch control check), pipeline variables
+# DATAVERSE_TEST_URL and DATAVERSE_PRODUCTION_URL, environments bracecast-test and bracecast-production (approvals on
+# production, an Exclusive lock check on both). For --update-shared, queue the pipeline on main by hand with
+# updateShared ticked. On Azure Repos, the pr: trigger is ignored: add a Build validation branch policy on main.
+
+trigger:
+  branches:
+    include: [ main ]
+  paths:
+    include: [ templates ]
+
+pr:
+  branches:
+    include: [ main ]
+
+parameters:
+  - name: updateShared
+    displayName: Also change label stocks and images that differ (they are live)
+    type: boolean
+    default: false
+
+variables:
+  BRACECAST_CLI: '1.0.0'
+
+pool:
+  vmImage: ubuntu-latest
+
+stages:
+  - stage: Check
+    condition: eq(variables['Build.Reason'], 'PullRequest')
+    jobs:
+      - job: check
+        steps:
+          - template: .azure/install.yml
+          - script: bracecast validate templates
+            displayName: Validate
+          - task: AzureCLI@2
+            displayName: Dry run against test
+            inputs:
+              azureSubscription: bracecast-test
+              scriptType: bash
+              scriptLocation: inlineScript
+              # --publish checks publish rights and dates as the deploy will; --update-shared only reports here.
+              inlineScript: bracecast import templates --env "$(DATAVERSE_TEST_URL)" --dry-run --publish --update-shared
+            env:
+              BRC_AZURE_CLI: '1'
+
+  # Main only, never a pull request or another branch queued by hand. Not after Check, which runs on pull requests only.
+  - stage: Test
+    dependsOn: []
+    condition: and(ne(variables['Build.Reason'], 'PullRequest'), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+    lockBehavior: sequential # with an Exclusive lock check on the environment, merges import in order
+    jobs:
+      - deployment: test
+        environment: bracecast-test
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - checkout: self
+                - template: .azure/install.yml
+                - task: AzureCLI@2
+                  displayName: Import and publish
+                  inputs:
+                    azureSubscription: bracecast-test
+                    scriptType: bash
+                    scriptLocation: inlineScript
+                    inlineScript: bracecast import templates --env "$(DATAVERSE_TEST_URL)" --publish ${{ iif(parameters.updateShared, '--update-shared', '') }}
+                  env:
+                    BRC_AZURE_CLI: '1'
+
+  - stage: Production
+    dependsOn: Test
+    condition: eq(dependencies.Test.result, 'Succeeded')
+    lockBehavior: sequential
+    jobs:
+      - deployment: production
+        environment: bracecast-production
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - checkout: self
+                - template: .azure/install.yml
+                - task: AzureCLI@2
+                  displayName: Import and publish
+                  inputs:
+                    azureSubscription: bracecast-production
+                    scriptType: bash
+                    scriptLocation: inlineScript
+                    inlineScript: bracecast import templates --env "$(DATAVERSE_PRODUCTION_URL)" --publish ${{ iif(parameters.updateShared, '--update-shared', '') }}
+                  env:
+                    BRC_AZURE_CLI: '1'

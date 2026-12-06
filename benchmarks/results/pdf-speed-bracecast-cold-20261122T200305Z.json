@@ -1,0 +1,21 @@
+{
+  "benchmark": "pdf-speed",
+  "tool": "bracecast",
+  "mode": "cold",
+  "api": "https://api.bracecast.io",
+  "plan": "business",
+  "records": 1,
+  "pages": 1,
+  "typstVersion": "0.15.1",
+  "brcVersion": "1.2.0",
+  "spacingMs": 101.0,
+  "date": "2026-11-22T20:03:05Z",
+  "calls": 1,
+  "medianMs": 5136.2,
+  "p95Ms": 5136.2,
+  "minMs": 5136.2,
+  "maxMs": 5136.2,
+  "timingsMs": [
+    5136.2
+  ]
+}

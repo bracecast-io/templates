@@ -1,0 +1,178 @@
+{
+  "benchmark": "invoice-email",
+  "tool": "bracecast",
+  "mode": "runs",
+  "org": "a Dynamics 365 Sales trial org",
+  "flow": "Bracecast benchmark: invoice email, Bracecast",
+  "invoices": "1-20",
+  "runs": [
+    {
+      "invoice": 1,
+      "status": "Succeeded",
+      "start": "2026-11-22T19:03:32Z",
+      "end": "2026-11-22T19:03:44Z",
+      "durationMs": 12081
+    },
+    {
+      "invoice": 2,
+      "status": "Succeeded",
+      "start": "2026-11-22T19:04:02Z",
+      "end": "2026-11-22T19:04:04Z",
+      "durationMs": 1833
+    },
+    {
+      "invoice": 3,
+      "status": "Succeeded",
+      "start": "2026-11-22T19:04:32Z",
+      "end": "2026-11-22T19:04:41Z",
+      "durationMs": 8949
+    },
+    {
+      "invoice": 4,
+      "status": "Succeeded",
+      "start": "2026-11-22T19:05:02Z",
+      "end": "2026-11-22T19:05:09Z",
+      "durationMs": 6794
+    },
+    {
+      "invoice": 5,
+      "status": "Succeeded",
+      "start": "2026-11-22T19:05:32Z",
+      "end": "2026-11-22T19:05:34Z",
+      "durationMs": 1988
+    },
+    {
+      "invoice": 6,
+      "status": "Succeeded",
+      "start": "2026-11-22T19:06:02Z",
+      "end": "2026-11-22T19:06:04Z",
+      "durationMs": 1735
+    },
+    {
+      "invoice": 7,
+      "status": "Succeeded",
+      "start": "2026-11-22T19:06:34Z",
+      "end": "2026-11-22T19:06:37Z",
+      "durationMs": 2367
+    },
+    {
+      "invoice": 8,
+      "status": "Succeeded",
+      "start": "2026-11-22T19:07:05Z",
+      "end": "2026-11-22T19:07:06Z",
+      "durationMs": 1938
+    },
+    {
+      "invoice": 9,
+      "status": "Succeeded",
+      "start": "2026-11-22T19:07:35Z",
+      "end": "2026-11-22T19:07:37Z",
+      "durationMs": 2159
+    },
+    {
+      "invoice": 10,
+      "status": "Succeeded",
+      "start": "2026-11-22T19:08:05Z",
+      "end": "2026-11-22T19:08:06Z",
+      "durationMs": 1605
+    },
+    {
+      "invoice": 11,
+      "status": "Succeeded",
+      "start": "2026-11-22T19:08:37Z",
+      "end": "2026-11-22T19:08:39Z",
+      "durationMs": 1960
+    },
+    {
+      "invoice": 12,
+      "status": "Succeeded",
+      "start": "2026-11-22T19:09:07Z",
+      "end": "2026-11-22T19:09:09Z",
+      "durationMs": 1712
+    },
+    {
+      "invoice": 13,
+      "status": "Succeeded",
+      "start": "2026-11-22T19:09:37Z",
+      "end": "2026-11-22T19:09:39Z",
+      "durationMs": 1710
+    },
+    {
+      "invoice": 14,
+      "status": "Succeeded",
+      "start": "2026-11-22T19:10:07Z",
+      "end": "2026-11-22T19:10:09Z",
+      "durationMs": 1677
+    },
+    {
+      "invoice": 15,
+      "status": "Succeeded",
+      "start": "2026-11-22T19:10:40Z",
+      "end": "2026-11-22T19:10:41Z",
+      "durationMs": 1692
+    },
+    {
+      "invoice": 16,
+      "status": "Succeeded",
+      "start": "2026-11-22T19:11:10Z",
+      "end": "2026-11-22T19:11:11Z",
+      "durationMs": 1747
+    },
+    {
+      "invoice": 17,
+      "status": "Succeeded",
+      "start": "2026-11-22T19:11:40Z",
+      "end": "2026-11-22T19:11:44Z",
+      "durationMs": 4611
+    },
+    {
+      "invoice": 18,
+      "status": "Succeeded",
+      "start": "2026-11-22T19:12:10Z",
+      "end": "2026-11-22T19:12:14Z",
+      "durationMs": 4759
+    },
+    {
+      "invoice": 19,
+      "status": "Succeeded",
+      "start": "2026-11-22T19:12:45Z",
+      "end": "2026-11-22T19:12:46Z",
+      "durationMs": 1648
+    },
+    {
+      "invoice": 20,
+      "status": "Succeeded",
+      "start": "2026-11-22T19:13:12Z",
+      "end": "2026-11-22T19:13:20Z",
+      "durationMs": 7246
+    }
+  ],
+  "date": "2026-11-22T19:03:32Z",
+  "calls": 20,
+  "medianMs": 1949.0,
+  "p95Ms": 8949.0,
+  "minMs": 1605.0,
+  "maxMs": 12081.0,
+  "timingsMs": [
+    12081.0,
+    1833.0,
+    8949.0,
+    6794.0,
+    1988.0,
+    1735.0,
+    2367.0,
+    1938.0,
+    2159.0,
+    1605.0,
+    1960.0,
+    1712.0,
+    1710.0,
+    1677.0,
+    1692.0,
+    1747.0,
+    4611.0,
+    4759.0,
+    1648.0,
+    7246.0
+  ]
+}

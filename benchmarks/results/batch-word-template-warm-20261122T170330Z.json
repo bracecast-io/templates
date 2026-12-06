@@ -1,0 +1,30 @@
+{
+  "benchmark": "batch",
+  "tool": "word-template",
+  "mode": "warm",
+  "org": "a Dynamics 365 Sales trial org",
+  "template": "Invoice",
+  "records": 100,
+  "callsPerTiming": 100,
+  "files": 100,
+  "pages": 200,
+  "pdfBytes": 38978,
+  "date": "2026-11-22T17:03:30Z",
+  "calls": 10,
+  "medianMs": 52379.4,
+  "p95Ms": 54408.9,
+  "minMs": 50259.8,
+  "maxMs": 54408.9,
+  "timingsMs": [
+    50283.7,
+    50259.8,
+    53491.8,
+    54408.9,
+    50894.2,
+    52653.0,
+    53529.0,
+    54070.2,
+    51394.8,
+    52105.8
+  ]
+}

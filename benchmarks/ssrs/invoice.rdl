@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The SSRS side of the PDF speed benchmark (methods/pdf-speed.md): one invoice with its lines, run from the
+     invoice record (pre-filtered) and exported to PDF. Upload it with upload-report.ps1. -->
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+  <AutoRefresh>0</AutoRefresh>
+  <DataSources>
+    <DataSource Name="CRM">
+      <ConnectionProperties>
+        <DataProvider>MSCRMFETCH</DataProvider>
+        <ConnectString />
+        <IntegratedSecurity>true</IntegratedSecurity>
+      </ConnectionProperties>
+      <rd:DataSourceID>8a1f1e8e-3a1c-4c5e-9d6f-2b7a1c0e5d01</rd:DataSourceID>
+    </DataSource>
+  </DataSources>
+  <DataSets>
+    <DataSet Name="Invoice">
+      <Query>
+        <DataSourceName>CRM</DataSourceName>
+        <QueryParameters>
+          <QueryParameter Name="CRM_FilteredInvoice">
+            <Value>=Parameters!CRM_FilteredInvoice.Value</Value>
+          </QueryParameter>
+        </QueryParameters>
+        <CommandText>&lt;fetch&gt;
+  &lt;entity name="invoice" enableprefiltering="1" prefilterparametername="CRM_FilteredInvoice"&gt;
+    &lt;attribute name="invoicenumber" /&gt;
+    &lt;attribute name="name" /&gt;
+    &lt;attribute name="createdon" /&gt;
+    &lt;attribute name="duedate" /&gt;
+    &lt;attribute name="totallineitemamount" /&gt;
+    &lt;attribute name="totaltax" /&gt;
+    &lt;attribute name="totalamount" /&gt;
+    &lt;link-entity name="account" from="accountid" to="customerid" link-type="outer" alias="customer"&gt;
+      &lt;attribute name="name" /&gt;
+      &lt;attribute name="address1_line1" /&gt;
+      &lt;attribute name="address1_city" /&gt;
+      &lt;attribute name="address1_stateorprovince" /&gt;
+      &lt;attribute name="address1_postalcode" /&gt;
+    &lt;/link-entity&gt;
+    &lt;link-entity name="invoicedetail" from="invoiceid" to="invoiceid" link-type="outer" alias="line"&gt;
+      &lt;attribute name="productid" /&gt;
+      &lt;attribute name="productdescription" /&gt;
+      &lt;attribute name="quantity" /&gt;
+      &lt;attribute name="priceperunit" /&gt;
+      &lt;attribute name="extendedamount" /&gt;
+      &lt;attribute name="lineitemnumber" /&gt;
+      &lt;order attribute="lineitemnumber" /&gt;
+    &lt;/link-entity&gt;
+  &lt;/entity&gt;
+&lt;/fetch&gt;</CommandText>
+      </Query>
+      <Fields>
+        <Field Name="invoicenumber"><DataField>invoicenumber</DataField></Field>
+        <Field Name="name"><DataField>name</DataField></Field>
+        <Field Name="createdon"><DataField>createdonValue</DataField></Field>
+        <Field Name="duedate"><DataField>duedateValue</DataField></Field>
+        <Field Name="totallineitemamount"><DataField>totallineitemamountValue</DataField></Field>
+        <Field Name="totaltax"><DataField>totaltaxValue</DataField></Field>
+        <Field Name="totalamount"><DataField>totalamountValue</DataField></Field>
+        <Field Name="customer_name"><DataField>customer_name</DataField></Field>
+        <Field Name="customer_line1"><DataField>customer_address1_line1</DataField></Field>
+        <Field Name="customer_city"><DataField>customer_address1_city</DataField></Field>
+        <Field Name="customer_state"><DataField>customer_address1_stateorprovince</DataField></Field>
+        <Field Name="customer_postalcode"><DataField>customer_address1_postalcode</DataField></Field>
+        <Field Name="line_product"><DataField>line_productid</DataField></Field>
+        <Field Name="line_description"><DataField>line_productdescription</DataField></Field>
+        <Field Name="line_quantity"><DataField>line_quantityValue</DataField></Field>
+        <Field Name="line_price"><DataField>line_priceperunitValue</DataField></Field>
+        <Field Name="line_amount"><DataField>line_extendedamountValue</DataField></Field>
+      </Fields>
+    </DataSet>
+  </DataSets>
+  <ReportSections>
+    <ReportSection>
+      <Body>
+        <ReportItems>
+          <Textbox Name="Title">
+            <CanGrow>true</CanGrow>
+            <Paragraphs><Paragraph><TextRuns><TextRun><Value>Invoice</Value><Style><FontSize>20pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns></Paragraph></Paragraphs>
+            <Top>0in</Top><Left>0in</Left><Height>0.45in</Height><Width>3in</Width>
+          </Textbox>
+          <Textbox Name="Meta">
+            <CanGrow>true</CanGrow>
+            <Paragraphs>
+              <Paragraph><TextRuns><TextRun><Value>="Invoice number: " &amp; First(Fields!invoicenumber.Value, "Invoice")</Value></TextRun></TextRuns></Paragraph>
+              <Paragraph><TextRuns><TextRun><Value>="Date: " &amp; Format(First(Fields!createdon.Value, "Invoice"), "d")</Value></TextRun></TextRuns></Paragraph>
+              <Paragraph><TextRuns><TextRun><Value>="Due: " &amp; Format(First(Fields!duedate.Value, "Invoice"), "d")</Value></TextRun></TextRuns></Paragraph>
+            </Paragraphs>
+            <Top>0in</Top><Left>4in</Left><Height>0.6in</Height><Width>2.5in</Width>
+          </Textbox>
+          <Textbox Name="BillTo">
+            <CanGrow>true</CanGrow>
+            <Paragraphs>
+              <Paragraph><TextRuns><TextRun><Value>Bill to</Value><Style><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns></Paragraph>
+              <Paragraph><TextRuns><TextRun><Value>=First(Fields!customer_name.Value, "Invoice")</Value></TextRun></TextRuns></Paragraph>
+              <Paragraph><TextRuns><TextRun><Value>=First(Fields!customer_line1.Value, "Invoice")</Value></TextRun></TextRuns></Paragraph>
+              <Paragraph><TextRuns><TextRun><Value>=First(Fields!customer_city.Value, "Invoice") &amp; " " &amp; First(Fields!customer_state.Value, "Invoice") &amp; " " &amp; First(Fields!customer_postalcode.Value, "Invoice")</Value></TextRun></TextRuns></Paragraph>
+            </Paragraphs>
+            <Top>0.8in</Top><Left>0in</Left><Height>0.8in</Height><Width>3.5in</Width>
+          </Textbox>
+          <Tablix Name="Lines">
+            <TablixBody>
+              <TablixColumns>
+                <TablixColumn><Width>3in</Width></TablixColumn>
+                <TablixColumn><Width>1in</Width></TablixColumn>
+                <TablixColumn><Width>1.25in</Width></TablixColumn>
+                <TablixColumn><Width>1.25in</Width></TablixColumn>
+              </TablixColumns>
+              <TablixRows>
+                <TablixRow>
+                  <Height>0.3in</Height>
+                  <TablixCells>
+                    <TablixCell><CellContents><Textbox Name="HItem"><Paragraphs><Paragraph><TextRuns><TextRun><Value>Item</Value><Style><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns></Paragraph></Paragraphs><Style><BottomBorder><Style>Solid</Style></BottomBorder></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="HQty"><Paragraphs><Paragraph><TextRuns><TextRun><Value>Quantity</Value><Style><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><BottomBorder><Style>Solid</Style></BottomBorder></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="HPrice"><Paragraphs><Paragraph><TextRuns><TextRun><Value>Price</Value><Style><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><BottomBorder><Style>Solid</Style></BottomBorder></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="HAmount"><Paragraphs><Paragraph><TextRuns><TextRun><Value>Amount</Value><Style><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><BottomBorder><Style>Solid</Style></BottomBorder></Style></Textbox></CellContents></TablixCell>
+                  </TablixCells>
+                </TablixRow>
+                <TablixRow>
+                  <Height>0.3in</Height>
+                  <TablixCells>
+                    <TablixCell><CellContents><Textbox Name="Item"><CanGrow>true</CanGrow><Paragraphs><Paragraph><TextRuns><TextRun><Value>=IIf(IsNothing(Fields!line_product.Value), Fields!line_description.Value, Fields!line_product.Value)</Value></TextRun></TextRuns></Paragraph></Paragraphs></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="Qty"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!line_quantity.Value</Value><Style><Format>0.##</Format></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="Price"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!line_price.Value</Value><Style><Format>C2</Format></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="Amount"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!line_amount.Value</Value><Style><Format>C2</Format></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs></Textbox></CellContents></TablixCell>
+                  </TablixCells>
+                </TablixRow>
+              </TablixRows>
+            </TablixBody>
+            <TablixColumnHierarchy>
+              <TablixMembers><TablixMember /><TablixMember /><TablixMember /><TablixMember /></TablixMembers>
+            </TablixColumnHierarchy>
+            <TablixRowHierarchy>
+              <TablixMembers>
+                <TablixMember><KeepWithGroup>After</KeepWithGroup><RepeatOnNewPage>true</RepeatOnNewPage></TablixMember>
+                <TablixMember><Group Name="Details" /></TablixMember>
+              </TablixMembers>
+            </TablixRowHierarchy>
+            <DataSetName>Invoice</DataSetName>
+            <Top>1.8in</Top><Left>0in</Left><Height>0.6in</Height><Width>6.5in</Width>
+          </Tablix>
+          <Textbox Name="Totals">
+            <CanGrow>true</CanGrow>
+            <Paragraphs>
+              <Paragraph><TextRuns><TextRun><Value>="Subtotal: " &amp; Format(First(Fields!totallineitemamount.Value, "Invoice"), "C2")</Value></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph>
+              <Paragraph><TextRuns><TextRun><Value>="Tax: " &amp; Format(First(Fields!totaltax.Value, "Invoice"), "C2")</Value></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph>
+              <Paragraph><TextRuns><TextRun><Value>="Total: " &amp; Format(First(Fields!totalamount.Value, "Invoice"), "C2")</Value><Style><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph>
+            </Paragraphs>
+            <Top>2.6in</Top><Left>3.5in</Left><Height>0.7in</Height><Width>3in</Width>
+          </Textbox>
+        </ReportItems>
+        <Height>3.5in</Height>
+      </Body>
+      <Width>6.5in</Width>
+      <Page>
+        <PageHeight>11in</PageHeight><PageWidth>8.5in</PageWidth>
+        <LeftMargin>1in</LeftMargin><RightMargin>1in</RightMargin><TopMargin>1in</TopMargin><BottomMargin>1in</BottomMargin>
+      </Page>
+    </ReportSection>
+  </ReportSections>
+  <ReportParameters>
+    <ReportParameter Name="CRM_FilteredInvoice">
+      <DataType>String</DataType>
+      <Nullable>true</Nullable>
+      <DefaultValue><Values><Value>&lt;fetch&gt;&lt;entity name="invoice"&gt;&lt;all-attributes /&gt;&lt;/entity&gt;&lt;/fetch&gt;</Value></Values></DefaultValue>
+      <AllowBlank>true</AllowBlank>
+      <Hidden>true</Hidden>
+    </ReportParameter>
+  </ReportParameters>
+  <Language>en-US</Language>
+  <rd:ReportUnitType>Inch</rd:ReportUnitType>
+</Report>

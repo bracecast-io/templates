@@ -1,0 +1,122 @@
+{
+  "currency": "USD",
+  "plans": [
+    {
+      "id": "free",
+      "priceMonthly": 0,
+      "productionEnvironments": 1,
+      "rendersIncluded": 500,
+      "overagePerRender": null,
+      "watermark": true,
+      "limits": {
+        "rendersPerMonth": 500,
+        "maxRecordsSync": 50,
+        "maxPayloadBytes": 20971520,
+        "maxAssetBytes": 10485760,
+        "maxPages": 1000,
+        "maxOutputBytes": 52428800,
+        "compileTimeoutS": 20,
+        "requestsPerMinute": 30,
+        "concurrentRenders": 2,
+        "watermark": true,
+        "aiRequestsPerMonth": 0
+      }
+    },
+    {
+      "id": "starter",
+      "priceMonthly": 49,
+      "priceAnnual": 490,
+      "productionEnvironments": 1,
+      "rendersIncluded": 5000,
+      "overagePerRender": 0.01,
+      "limits": {
+        "rendersPerMonth": 5000,
+        "maxRecordsSync": 200,
+        "maxPayloadBytes": 20971520,
+        "maxAssetBytes": 10485760,
+        "maxPages": 1000,
+        "maxOutputBytes": 52428800,
+        "compileTimeoutS": 20,
+        "requestsPerMinute": 120,
+        "concurrentRenders": 5,
+        "watermark": false,
+        "aiRequestsPerMonth": 50
+      }
+    },
+    {
+      "id": "business",
+      "priceMonthly": 199,
+      "priceAnnual": 1990,
+      "productionEnvironments": 3,
+      "rendersIncluded": 25000,
+      "overagePerRender": 0.006,
+      "limits": {
+        "rendersPerMonth": 25000,
+        "maxRecordsSync": 500,
+        "maxPayloadBytes": 20971520,
+        "maxAssetBytes": 10485760,
+        "maxPages": 1000,
+        "maxOutputBytes": 52428800,
+        "compileTimeoutS": 20,
+        "requestsPerMinute": 600,
+        "concurrentRenders": 20,
+        "watermark": false,
+        "aiRequestsPerMonth": 300
+      }
+    },
+    {
+      "id": "enterprise",
+      "priceMonthlyFrom": 1000,
+      "billing": "annual",
+      "productionEnvironments": "unlimited",
+      "rendersIncluded": 150000,
+      "limits": {
+        "rendersPerMonth": 150000,
+        "maxRecordsSync": 500,
+        "maxPayloadBytes": 20971520,
+        "maxAssetBytes": 10485760,
+        "maxPages": 1000,
+        "maxOutputBytes": 52428800,
+        "compileTimeoutS": 20,
+        "requestsPerMinute": 600,
+        "concurrentRenders": 20,
+        "watermark": false,
+        "aiRequestsPerMonth": 1000
+      }
+    }
+  ],
+  "addOns": {
+    "productionEnvironment": {
+      "priceMonthly": 49,
+      "productionEnvironments": 1
+    },
+    "hostedAiPack": {
+      "priceMonthly": 20,
+      "aiRequestsPerMonth": 200
+    }
+  },
+  "nfrProgrammes": [
+    {
+      "id": "marketing",
+      "plan": "business",
+      "productionEnvironments": 3,
+      "termMonths": 12
+    },
+    {
+      "id": "isv",
+      "plan": "business",
+      "productionEnvironments": 3,
+      "termMonths": 12
+    },
+    {
+      "id": "mvp",
+      "plan": "business",
+      "productionEnvironments": 3,
+      "termMonths": 12
+    }
+  ],
+  "nfrOfferDays": 30,
+  "trialDays": 14,
+  "textRenderWeight": 0.1,
+  "cardRenderWeight": 0.1
+}

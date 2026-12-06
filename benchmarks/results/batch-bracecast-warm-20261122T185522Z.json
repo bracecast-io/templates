@@ -1,0 +1,30 @@
+{
+  "benchmark": "batch",
+  "tool": "bracecast",
+  "mode": "warm",
+  "api": "https://api.bracecast.io",
+  "plan": "business",
+  "records": 100,
+  "pages": 100,
+  "typstVersion": "0.15.1",
+  "brcVersion": "1.2.0",
+  "spacingMs": 101.0,
+  "date": "2026-11-22T18:55:22Z",
+  "calls": 10,
+  "medianMs": 2057.8999999999996,
+  "p95Ms": 2812.3,
+  "minMs": 1768.8,
+  "maxMs": 2812.3,
+  "timingsMs": [
+    2812.3,
+    2714.2,
+    2063.1,
+    1987.3,
+    1768.8,
+    1908.6,
+    2102.3,
+    2155.1,
+    2052.7,
+    1997.3
+  ]
+}

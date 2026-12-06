@@ -1,0 +1,5 @@
+# Template packages are written with LF line endings (bracecast export). Keep them so on every platform,
+# so a pull request shows only real changes.
+* text=auto eol=lf
+*.png binary
+*.jpg binary

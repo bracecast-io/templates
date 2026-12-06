@@ -1,0 +1,21 @@
+{
+  "benchmark": "pdf-speed",
+  "tool": "word-template",
+  "mode": "cold",
+  "org": "a Dynamics 365 Sales trial org",
+  "template": "Invoice",
+  "records": 1,
+  "callsPerTiming": 1,
+  "files": 1,
+  "pages": 2,
+  "pdfBytes": 38978,
+  "date": "2026-11-22T17:38:53Z",
+  "calls": 1,
+  "medianMs": 4592.0,
+  "p95Ms": 4592.0,
+  "minMs": 4592.0,
+  "maxMs": 4592.0,
+  "timingsMs": [
+    4592.0
+  ]
+}

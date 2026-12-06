@@ -1,0 +1,41 @@
+{
+  "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "$connections": { "defaultValue": {}, "type": "Object" },
+    "$authentication": { "defaultValue": {}, "type": "SecureObject" }
+  },
+  "triggers": {
+    "When_a_benchmark_invoice_is_modified": {
+      "type": "OpenApiConnectionWebhook",
+      "inputs": {
+        "host": { "connectionName": "shared_commondataserviceforapps", "operationId": "SubscribeWebhookTrigger", "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps" },
+        "parameters": {
+          "subscriptionRequest/message": 3,
+          "subscriptionRequest/entityname": "invoice",
+          "subscriptionRequest/scope": 4,
+          "subscriptionRequest/filteringattributes": "description",
+          "subscriptionRequest/filterexpression": "startswith(name,'Bracecast benchmark')"
+        },
+        "authentication": "@parameters('$authentication')"
+      }
+    }
+  },
+  "actions": {
+    "Create_the_email_with_Bracecast": {
+      "runAfter": {},
+      "type": "OpenApiConnection",
+      "inputs": {
+        "host": { "connectionName": "shared_commondataserviceforapps", "operationId": "PerformUnboundAction", "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps" },
+        "parameters": {
+          "actionName": "brc_CreateEmail",
+          "item/TemplateKey": "invoice-sent",
+          "item/RecordId": "@triggerOutputs()?['body/invoiceid']",
+          "item/AttachTemplateKeys": "invoice-standard",
+          "item/Send": false
+        },
+        "authentication": "@parameters('$authentication')"
+      }
+    }
+  }
+}

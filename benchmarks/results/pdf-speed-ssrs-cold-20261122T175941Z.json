@@ -1,0 +1,19 @@
+{
+  "benchmark": "pdf-speed",
+  "tool": "ssrs",
+  "mode": "cold",
+  "org": "a Dynamics 365 Sales trial org",
+  "report": "Bracecast benchmark invoice",
+  "records": 1,
+  "pdfBytes": 2032,
+  "date": "2026-11-22T17:59:41Z",
+  "idleSince": "2026-11-22T17:38:58Z",
+  "calls": 1,
+  "medianMs": 17901,
+  "p95Ms": 17901,
+  "minMs": 17901,
+  "maxMs": 17901,
+  "timingsMs": [
+    17901
+  ]
+}

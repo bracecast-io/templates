@@ -1,0 +1,60 @@
+name: Check templates
+
+# On every pull request: validate the packages offline, then ask the test environment what an import would change.
+# The dry run writes nothing; its report is the job summary, next to the readable diff GitHub shows.
+on:
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+  id-token: write # GitHub OIDC for azure/login; nothing else
+
+env:
+  BRACECAST_CLI: '1.0.0' # pinned: upgrade it in a pull request of its own
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    # The test identity: any pull request can use it, so it has no rights in production (README, step 1).
+    environment: test # holds DATAVERSE_URL, AZURE_CLIENT_ID and AZURE_TENANT_ID as variables
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
+      - run: dotnet tool install --global bracecast --version "$BRACECAST_CLI"
+
+      - name: Validate
+        run: bracecast validate templates
+
+      # Workload identity federation: the app registration trusts this repository's test environment, so no secret
+      # is stored. With a client secret instead, drop this step and set BRC_TENANT_ID, BRC_CLIENT_ID and
+      # BRC_CLIENT_SECRET (from secrets) on the next one, without BRC_AZURE_CLI.
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          allow-no-subscriptions: true
+
+      # --publish checks publish rights and dates as the deploy will; --update-shared here only reports: a changed label stock or image shows as a shared change instead of failing the
+      # check. Merging it still needs the manual deploy with update shared ticked (README, "Shared items").
+      - name: Dry run against test
+        env:
+          BRC_AZURE_CLI: '1'
+          DATAVERSE_URL: ${{ vars.DATAVERSE_URL }}
+        run: bracecast import templates --env "$DATAVERSE_URL" --dry-run --publish --update-shared | tee dry-run.txt
+
+      - name: Report
+        if: always()
+        run: |
+          {
+            echo '### What importing into test would change'
+            echo '```'
+            cat dry-run.txt 2>/dev/null || echo 'No report: an earlier step failed.'
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

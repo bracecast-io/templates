@@ -1,0 +1,82 @@
+name: Deploy templates
+
+# On merge to main: import into test and publish, then into production after a reviewer approves the production
+# environment. Changing a label stock or image that differs (--update-shared) is never automatic: run this workflow
+# by hand with update_shared ticked, and both environments ask for approval as usual.
+on:
+  push:
+    branches: [ main ]
+    paths: [ 'templates/**' ]
+  workflow_dispatch:
+    inputs:
+      update_shared:
+        description: 'Also change label stocks and images that differ (they are live: published documents change too)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: deploy-templates
+  cancel-in-progress: false
+
+env:
+  BRACECAST_CLI: '1.0.0'
+  UPDATE_SHARED: ${{ github.event_name == 'workflow_dispatch' && inputs.update_shared }}
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  test:
+    # A manual run deploys main only, never a branch picked in the "Use workflow from" list.
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: test
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
+      - run: dotnet tool install --global bracecast --version "$BRACECAST_CLI"
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          allow-no-subscriptions: true
+      # Exit 3 (a template blocked, or left as a draft without publish rights) fails the job, so production waits.
+      - name: Import and publish
+        env:
+          BRC_AZURE_CLI: '1'
+          DATAVERSE_URL: ${{ vars.DATAVERSE_URL }}
+        run: |
+          args=(--publish)
+          if [ "$UPDATE_SHARED" = true ]; then args+=(--update-shared); fi
+          bracecast import templates --env "$DATAVERSE_URL" "${args[@]}"
+
+  production:
+    needs: test
+    runs-on: ubuntu-latest
+    environment: production # add required reviewers to this environment
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
+      - run: dotnet tool install --global bracecast --version "$BRACECAST_CLI"
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          allow-no-subscriptions: true
+      - name: Import and publish
+        env:
+          BRC_AZURE_CLI: '1'
+          DATAVERSE_URL: ${{ vars.DATAVERSE_URL }}
+        run: |
+          args=(--publish)
+          if [ "$UPDATE_SHARED" = true ]; then args+=(--update-shared); fi
+          bracecast import templates --env "$DATAVERSE_URL" "${args[@]}"
