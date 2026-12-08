@@ -3,9 +3,9 @@
 A quote for a customer: address, product lines with discounts, totals with tax, terms and a signature
 line. Bound to **quote** (Dynamics 365 Sales), using standard columns only.
 
-**Not yet run against a Sales-enabled environment.** The query and schema are generated from Sales
-metadata as documented, and the layout is tested with `sample-data.json`. Check it in a Sales sandbox
-before relying on it.
+Run against a Dynamics 365 Sales trial environment in November 2026.
+The layout is tested with `sample-data.json`. Check it against your own Sales configuration before
+relying on it.
 
 ## Fields it uses
 

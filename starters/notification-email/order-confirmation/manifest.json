@@ -1,0 +1,38 @@
+{
+  "binding": {
+    "mode": "bound",
+    "table": "salesorder"
+  },
+  "category": "notification-email",
+  "description": "Email confirming a customer's order: a summary of the total and the requested delivery date, the lines, discount, freight and total, and who to write to with questions, in English or French. Attach the order PDF when you create the email.",
+  "key": "order-confirmation",
+  "name": "Order confirmation",
+  "outputType": "email",
+  "schemaVersion": "1.3",
+  "starterVersion": 1,
+  "versions": [
+    {
+      "batchLayout": "perRecord",
+      "body": "body.liquid",
+      "engine": {
+        "brc": "1.2.0",
+        "typst": "0.15.1"
+      },
+      "layout": "layout.json",
+      "locale": {
+        "kind": "fixed",
+        "value": "en-US"
+      },
+      "query": "query.json",
+      "sampleData": "sample-data.json",
+      "schema": "schema.json",
+      "status": "draft",
+      "subject": "subject.liquid",
+      "timeZone": {
+        "kind": "fixed",
+        "value": "America/Toronto"
+      },
+      "version": 1
+    }
+  ]
+}

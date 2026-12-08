@@ -2,7 +2,7 @@
 
 What it takes to email a customer their invoice as a PDF from a flow, in steps, Power Platform requests and time: the out-of-the-box way and with Bracecast.
 
-`docs/launch-marketing.md` names this benchmark for a sales order. It runs on invoices instead (decided 2026-11-22): Bracecast ships an invoice email and an invoice PDF (the Invoice sent and Standard invoice starters) and nothing for orders, so on invoices nothing is built for the benchmark on the Bracecast side, and the out-of-the-box flow does the same work for either table: get the record, its customer and its lines, fill a template, convert it, create the email, attach.
+`docs/launch-marketing.md` names this benchmark for a sales order. It runs on invoices instead (decided 2026-11-22): Bracecast then shipped an invoice email and an invoice PDF (the Invoice sent and Standard invoice starters) and nothing for orders (the Order confirmation and Standard order starters came on 8 December 2026), so on invoices nothing is built for the benchmark on the Bracecast side, and the out-of-the-box flow does the same work for either table: get the record, its customer and its lines, fill a template, convert it, create the email, attach.
 
 ## The two flows
 

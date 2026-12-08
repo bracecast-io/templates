@@ -1,0 +1,381 @@
+{
+  "schemaVersion": "2.4",
+  "page": {},
+  "email": {
+    "background": "#eef3f1",
+    "accent": "#0B6E4F",
+    "paddingPx": 32,
+    "subject": [
+      {
+        "text": "Order "
+      },
+      {
+        "field": "ordernumber",
+        "format": "raw"
+      }
+    ],
+    "preview": [
+      {
+        "text": "Total "
+      },
+      {
+        "field": "totalamount"
+      }
+    ],
+    "footer": [
+      {
+        "id": "footer-why",
+        "kind": "text",
+        "content": [
+          {
+            "text": "You receive this email because you placed an order with us."
+          }
+        ]
+      }
+    ],
+    "css": ".summary { background-color: #e6f2ed; border-radius: 8px; }\n.summary-label div { color: #4a6358 !important; font-size: 12px !important; letter-spacing: 0.06em; text-transform: uppercase; }\n.summary-value div { color: #0b6e4f !important; font-size: 24px !important; font-weight: bold; line-height: 1.3 !important; }\n.lines th { background-color: #0b6e4f !important; color: #ffffff; border-bottom: 0 !important; }\n.lines tr:last-child td { color: #0b6e4f; font-size: 15px; border-bottom: 0 !important; }\n.contact div { color: #4a6358 !important; }\n.lines td:last-child, .lines th:last-child { white-space: nowrap; }",
+    "subjectHash": "6522cce5a76ac35b60aa026045b567168ba130735837e421722269952d05525b"
+  },
+  "translations": {
+    "fr": {
+      "Order ": "Commande ",
+      "Total ": "Total ",
+      "Hello ": "Bonjour ",
+      ",\nthank you for your order ": ",\nmerci pour votre commande ",
+      ". Its confirmation is attached.": ". Sa confirmation est jointe.",
+      "Customer": "Client",
+      "Order total": "Total de la commande",
+      "Requested delivery": "Livraison demandée",
+      "Description": "Description",
+      "Qty": "Qté",
+      "Unit price": "Prix unitaire",
+      "Amount": "Montant",
+      "Discount": "Remise",
+      "Freight": "Transport",
+      "Total": "Total",
+      "No lines.": "Aucune ligne.",
+      "Questions? Reply to this email, or write to ": "Des questions? Répondez à ce courriel, ou écrivez à ",
+      "You receive this email because you placed an order with us.": "Vous recevez ce courriel parce que vous avez passé une commande chez nous."
+    }
+  },
+  "blocks": [
+    {
+      "id": "title",
+      "kind": "header",
+      "title": [
+        {
+          "text": "Order "
+        },
+        {
+          "field": "ordernumber",
+          "format": "raw"
+        }
+      ],
+      "meta": [
+        {
+          "label": "Customer",
+          "field": "customer.name"
+        }
+      ]
+    },
+    {
+      "id": "hello",
+      "kind": "text",
+      "content": [
+        {
+          "text": "Hello "
+        },
+        {
+          "field": "customer.name"
+        },
+        {
+          "text": ",\nthank you for your order "
+        },
+        {
+          "field": "name",
+          "bold": true
+        },
+        {
+          "text": ". Its confirmation is attached."
+        }
+      ]
+    },
+    {
+      "id": "summary",
+      "kind": "columns",
+      "count": 2,
+      "widths": [
+        "50%",
+        "50%"
+      ],
+      "cssClass": "summary",
+      "blocks": [
+        {
+          "id": "total-label",
+          "kind": "text",
+          "spaceBeforePt": 12,
+          "spaceAfterPt": 0,
+          "indentMm": 5,
+          "cssClass": "summary-label",
+          "content": [
+            {
+              "text": "Order total"
+            }
+          ]
+        },
+        {
+          "id": "total-value",
+          "kind": "text",
+          "spaceAfterPt": 12,
+          "indentMm": 5,
+          "cssClass": "summary-value",
+          "content": [
+            {
+              "field": "totalamount"
+            }
+          ]
+        },
+        {
+          "id": "summary-break",
+          "kind": "colbreak"
+        },
+        {
+          "id": "requested",
+          "kind": "when",
+          "field": "requestdeliveryby",
+          "blocks": [
+            {
+              "id": "requested-label",
+              "kind": "text",
+              "spaceBeforePt": 12,
+              "spaceAfterPt": 0,
+              "indentMm": 5,
+              "cssClass": "summary-label",
+              "content": [
+                {
+                  "text": "Requested delivery"
+                }
+              ]
+            },
+            {
+              "id": "requested-value",
+              "kind": "text",
+              "spaceAfterPt": 12,
+              "indentMm": 5,
+              "cssClass": "summary-value",
+              "content": [
+                {
+                  "field": "requestdeliveryby",
+                  "format": "date"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gap",
+      "kind": "spacer",
+      "heightPx": 20
+    },
+    {
+      "id": "lines",
+      "kind": "table",
+      "list": "lines",
+      "empty": "No lines.",
+      "cssClass": "lines",
+      "columns": [
+        {},
+        {
+          "align": "right",
+          "hideOnPhone": true
+        },
+        {
+          "align": "right",
+          "hideOnPhone": true
+        },
+        {
+          "align": "right"
+        }
+      ],
+      "head": [
+        [
+          {
+            "content": [
+              {
+                "text": "Description"
+              }
+            ]
+          },
+          {
+            "content": [
+              {
+                "text": "Qty"
+              }
+            ]
+          },
+          {
+            "content": [
+              {
+                "text": "Unit price"
+              }
+            ]
+          },
+          {
+            "content": [
+              {
+                "text": "Amount"
+              }
+            ]
+          }
+        ]
+      ],
+      "rows": [
+        [
+          {
+            "content": [
+              {
+                "field": "product.name",
+                "bold": true
+              },
+              {
+                "field": "productdescription"
+              }
+            ]
+          },
+          {
+            "content": [
+              {
+                "field": "quantity",
+                "format": "num"
+              }
+            ]
+          },
+          {
+            "content": [
+              {
+                "field": "priceperunit"
+              }
+            ]
+          },
+          {
+            "content": [
+              {
+                "field": "extendedamount"
+              }
+            ]
+          }
+        ]
+      ],
+      "foot": [
+        [
+          {
+            "content": [
+              {
+                "text": "Discount"
+              }
+            ]
+          },
+          {
+            "content": []
+          },
+          {
+            "content": []
+          },
+          {
+            "content": [
+              {
+                "expr": "data.totalamountlessfreight | default: data.totallineitemamount | times: -1 | plus: data.totallineitemamount | money: data.totalamount_currency"
+              }
+            ],
+            "align": "right"
+          }
+        ],
+        [
+          {
+            "content": [
+              {
+                "text": "Freight"
+              }
+            ]
+          },
+          {
+            "content": []
+          },
+          {
+            "content": []
+          },
+          {
+            "content": [
+              {
+                "field": "freightamount"
+              }
+            ],
+            "align": "right"
+          }
+        ],
+        [
+          {
+            "content": [
+              {
+                "text": "Total",
+                "bold": true
+              }
+            ]
+          },
+          {
+            "content": []
+          },
+          {
+            "content": []
+          },
+          {
+            "content": [
+              {
+                "field": "totalamount",
+                "bold": true
+              }
+            ],
+            "align": "right"
+          }
+        ]
+      ],
+      "style": {
+        "borders": "horizontal",
+        "striped": true
+      }
+    },
+    {
+      "id": "reply",
+      "kind": "when",
+      "field": "owner.internalemailaddress",
+      "blocks": [
+        {
+          "id": "contact",
+          "kind": "text",
+          "align": "center",
+          "cssClass": "contact",
+          "content": [
+            {
+              "text": "Questions? Reply to this email, or write to "
+            },
+            {
+              "field": "owner.fullname"
+            },
+            {
+              "text": " ("
+            },
+            {
+              "field": "owner.internalemailaddress"
+            },
+            {
+              "text": ")."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "bodyHash": "32d397516f402f279cf2b531655ecbe42e6bb427af003c969d78eef173877ff5"
+}
