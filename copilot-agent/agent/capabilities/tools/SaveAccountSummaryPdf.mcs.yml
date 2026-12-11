@@ -1,0 +1,38 @@
+mcs.metadata:
+  componentName: Save account summary PDF
+  description: Renders a one-page PDF summary of one account with Bracecast (the account-summary template) and saves it as a note on the account. Needs the account's ID; use Find account first. Returns FileName and NoteId; the PDF itself stays in Dynamics 365.
+kind: ConnectorTool
+authMode: Invoker
+connectionReference: brcs_BracecastAccountAssistant.cr.shared_commondataserviceforapps
+connectorId: /providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps
+operationId: PerformUnboundActionWithOrganization
+toolInputs:
+  - name: organization
+    value:
+      kind: ValueReference
+      type: "{\"type\":\"string\"}"
+      defaultValue: "\"current\""
+
+  - name: actionName
+    value:
+      kind: ValueReference
+      type: "{\"type\":\"string\"}"
+      defaultValue: "\"brc_Render\""
+
+  - name: item.TemplateKey
+    displayName: TemplateKey
+    value:
+      kind: ValueReference
+      type: "{\"type\":\"string\"}"
+      defaultValue: "\"account-summary\""
+
+  - name: item.RecordId
+    displayName: RecordId
+    description: The account's ID (a GUID) from Find account. Required.
+
+  - name: item.OutputTarget
+    displayName: OutputTarget
+    value:
+      kind: ValueReference
+      type: "{\"type\":\"string\"}"
+      defaultValue: "\"note\""

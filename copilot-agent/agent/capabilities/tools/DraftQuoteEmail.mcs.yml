@@ -1,0 +1,45 @@
+mcs.metadata:
+  componentName: Draft quote email
+  description: Creates a draft email in Dynamics 365 for one quote, rendered by Bracecast from the quote-sent template, with the quote PDF (quote-standard) attached. It never sends the email. Needs the quote's ID; use Find quote first. Returns Subject, AttachmentCount and Email, whose activityid is the draft's ID.
+kind: ConnectorTool
+authMode: Invoker
+connectionReference: brcs_BracecastAccountAssistant.cr.shared_commondataserviceforapps
+connectorId: /providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps
+operationId: PerformUnboundActionWithOrganization
+toolInputs:
+  - name: organization
+    value:
+      kind: ValueReference
+      type: "{\"type\":\"string\"}"
+      defaultValue: "\"current\""
+
+  - name: actionName
+    value:
+      kind: ValueReference
+      type: "{\"type\":\"string\"}"
+      defaultValue: "\"brc_CreateEmail\""
+
+  - name: item.TemplateKey
+    displayName: TemplateKey
+    value:
+      kind: ValueReference
+      type: "{\"type\":\"string\"}"
+      defaultValue: "\"quote-sent\""
+
+  - name: item.Send
+    displayName: Send
+    value:
+      kind: ValueReference
+      type: "{\"type\":\"boolean\"}"
+      defaultValue: false
+
+  - name: item.RecordId
+    displayName: RecordId
+    description: The quote's ID (a GUID) from Find quote. Required.
+
+  - name: item.AttachTemplateKeys
+    displayName: AttachTemplateKeys
+    value:
+      kind: ValueReference
+      type: "{\"type\":\"string\"}"
+      defaultValue: "\"quote-standard\""

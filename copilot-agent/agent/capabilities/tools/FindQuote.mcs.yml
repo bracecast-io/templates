@@ -1,0 +1,35 @@
+mcs.metadata:
+  componentName: Find quote
+  description: Finds quotes in Dynamics 365 by quote number or name and returns each one's name, number and ID (quoteid). Use it before Draft quote email, to get the ID.
+kind: ConnectorTool
+authMode: Invoker
+connectionReference: brcs_BracecastAccountAssistant.cr.shared_commondataserviceforapps
+connectorId: /providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps
+operationId: ListRecordsWithOrganization
+toolInputs:
+  - name: organization
+    value:
+      kind: ValueReference
+      type: "{\"type\":\"string\"}"
+      defaultValue: "\"current\""
+
+  - name: entityName
+    value:
+      kind: ValueReference
+      type: "{\"type\":\"string\"}"
+      defaultValue: "\"quotes\""
+
+  - name: $select
+    value:
+      kind: ValueReference
+      type: "{\"type\":\"string\"}"
+      defaultValue: "\"name,quotenumber,quoteid\""
+
+  - name: $filter
+    description: "An OData filter from the words the user gave: quotenumber eq 'QUO-01234-ABC1' for a quote number, or contains(name,'scanners') for a name. Escape a single quote by doubling it."
+
+  - name: $top
+    value:
+      kind: ValueReference
+      type: "{\"type\":\"integer\"}"
+      defaultValue: 10

@@ -1,0 +1,31 @@
+mcs.metadata:
+  componentName: Get account briefing
+  description: "Returns a briefing about one account as Markdown text, rendered by Bracecast from the account-briefing template: the account's facts, its contacts and its open tasks. Needs the account's ID; use Find account first. The text in the Text output is what to answer from."
+kind: ConnectorTool
+authMode: Invoker
+connectionReference: brcs_BracecastAccountAssistant.cr.shared_commondataserviceforapps
+connectorId: /providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps
+operationId: PerformUnboundActionWithOrganization
+toolInputs:
+  - name: organization
+    value:
+      kind: ValueReference
+      type: "{\"type\":\"string\"}"
+      defaultValue: "\"current\""
+
+  - name: actionName
+    value:
+      kind: ValueReference
+      type: "{\"type\":\"string\"}"
+      defaultValue: "\"brc_Render\""
+
+  - name: item.TemplateKey
+    displayName: TemplateKey
+    value:
+      kind: ValueReference
+      type: "{\"type\":\"string\"}"
+      defaultValue: "\"account-briefing\""
+
+  - name: item.RecordId
+    displayName: RecordId
+    description: The account's ID (a GUID) from Find account. Required.

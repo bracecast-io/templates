@@ -1,0 +1,35 @@
+mcs.metadata:
+  componentName: Find account
+  description: Finds accounts in Dynamics 365 by name and returns each one's name and ID (accountid). Use it before any other account tool, to get the ID from a name.
+kind: ConnectorTool
+authMode: Invoker
+connectionReference: brcs_BracecastAccountAssistant.cr.shared_commondataserviceforapps
+connectorId: /providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps
+operationId: ListRecordsWithOrganization
+toolInputs:
+  - name: organization
+    value:
+      kind: ValueReference
+      type: "{\"type\":\"string\"}"
+      defaultValue: "\"current\""
+
+  - name: entityName
+    value:
+      kind: ValueReference
+      type: "{\"type\":\"string\"}"
+      defaultValue: "\"accounts\""
+
+  - name: $select
+    value:
+      kind: ValueReference
+      type: "{\"type\":\"string\"}"
+      defaultValue: "\"name,accountid\""
+
+  - name: $filter
+    description: An OData filter on the account name, from the words the user gave, for example contains(name,'Northwind'). Escape a single quote by doubling it.
+
+  - name: $top
+    value:
+      kind: ValueReference
+      type: "{\"type\":\"integer\"}"
+      defaultValue: 10

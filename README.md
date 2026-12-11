@@ -31,6 +31,7 @@ Open any of them in the [playground](https://bracecast.io/playground/visual) wit
 
 - [customer-templates](customer-templates): a templates repository to copy, with GitHub Actions and Azure DevOps pipelines that check templates and deploy them from test to production with the `bracecast` CLI.
 - [benchmarks](benchmarks): the methods, scripts, flows and results behind [bracecast.io/benchmarks](https://bracecast.io/benchmarks), so the runs can be repeated.
+- [copilot-agent](copilot-agent): a Copilot Studio agent that briefs you on an account from a text template, saves a PDF summary to the account and drafts a quote email with the quote PDF attached, all through Bracecast.
 - [label-stocks](label-stocks): the label sheets the mailing-label starters print on.
 
 ## Using a starter
