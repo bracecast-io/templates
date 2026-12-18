@@ -4,7 +4,7 @@
     "table": "account"
   },
   "category": "statement",
-  "description": "One account on a page or two: profile, primary contact, contacts and open tasks. Headings switch to French when the template's locale is French; it ships fixed to en-US.",
+  "description": "One account on a page or two: profile, primary contact, contacts and open tasks. Ships in en-US; headings switch to French with a French locale.",
   "key": "account-summary",
   "name": "Account summary",
   "outputType": "pdf",

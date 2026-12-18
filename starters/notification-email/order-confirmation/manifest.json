@@ -4,7 +4,7 @@
     "table": "salesorder"
   },
   "category": "notification-email",
-  "description": "Email confirming a customer's order: a summary of the total and the requested delivery date, the lines, discount, freight and total, and who to write to with questions, in English or French. Attach the order PDF when you create the email.",
+  "description": "Email confirming a customer’s order: total, requested delivery date, lines and who to write to, in English or French. Attach the order PDF to the email.",
   "key": "order-confirmation",
   "name": "Order confirmation",
   "outputType": "email",

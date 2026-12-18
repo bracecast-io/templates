@@ -4,7 +4,7 @@
     "table": "salesorder"
   },
   "category": "work-order",
-  "description": "Sales order confirmation with customer address, product lines, discounts, tax, totals and the requested delivery date. Headings switch to French when the template's locale is French; it ships fixed to en-US.",
+  "description": "Sales order confirmation with address, product lines, discounts, tax, totals and delivery date. Ships in en-US; headings switch to French with a French locale.",
   "key": "order-standard",
   "name": "Standard order",
   "outputType": "pdf",

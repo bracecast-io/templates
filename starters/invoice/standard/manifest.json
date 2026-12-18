@@ -4,7 +4,7 @@
     "table": "invoice"
   },
   "category": "invoice",
-  "description": "Invoice with customer address, product lines, tax, totals and a payment-reference barcode. Headings switch to French when the template's locale is French; it ships fixed to en-US.",
+  "description": "Invoice with customer address, product lines, tax, totals and a payment-reference barcode. Ships in en-US; headings switch to French with a French locale.",
   "key": "invoice-standard",
   "name": "Standard invoice",
   "outputType": "pdf",

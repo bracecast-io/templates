@@ -4,7 +4,7 @@
     "table": "account"
   },
   "category": "prompt-context",
-  "description": "An account as context for an AI assistant preparing a meeting: the account’s facts, its contacts and its open tasks, each fenced. About 600 tokens for a typical account.",
+  "description": "An account as context for an AI assistant preparing a meeting: its facts, contacts and open tasks, each fenced. About 600 tokens for a typical account.",
   "key": "account-briefing",
   "name": "Account briefing context",
   "outputType": "text",

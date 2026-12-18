@@ -4,7 +4,7 @@
     "table": "quote"
   },
   "category": "quote",
-  "description": "Quote with customer address, product lines, discounts, tax, totals, terms and a signature line. Headings switch to French when the template's locale is French; it ships fixed to en-US.",
+  "description": "Quote with address, product lines, discounts, tax, totals, terms and a signature line. Ships in en-US; headings switch to French with a French locale.",
   "key": "quote-standard",
   "name": "Standard quote",
   "outputType": "pdf",

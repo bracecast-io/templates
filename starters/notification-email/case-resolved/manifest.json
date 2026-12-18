@@ -4,7 +4,7 @@
     "table": "incident"
   },
   "category": "notification-email",
-  "description": "Email telling a customer their support case is resolved: how it was closed, when it was opened and resolved and who handled it, with a way to reopen it, in English or French.",
+  "description": "Email telling a customer their case is resolved: how it was closed, when it was opened and resolved, who handled it and how to reopen it, in English or French.",
   "key": "case-resolved",
   "name": "Case resolved",
   "outputType": "email",

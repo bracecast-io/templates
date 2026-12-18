@@ -4,7 +4,7 @@
     "table": "quote"
   },
   "category": "notification-email",
-  "description": "Email sending a customer their quote: a summary of the total and the date it is valid until, the lines, discount, freight and total, and an Accept this quote button that writes to the owner, in English or French. Attach the quote PDF when you create the email.",
+  "description": "Email sending a customer their quote: total, valid-until date, lines and an Accept this quote button, in English or French. Attach the quote PDF to the email.",
   "key": "quote-sent",
   "name": "Quote sent",
   "outputType": "email",

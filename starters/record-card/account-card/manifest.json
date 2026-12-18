@@ -4,7 +4,7 @@
     "table": "account"
   },
   "category": "record-card",
-  "description": "A card beside the account: its key facts, primary contact and owner, open tasks and contacts, each linked to its record. Shown in the Bracecast card control on the account form or in a side pane.",
+  "description": "A card beside the account: key facts, primary contact, owner, open tasks and contacts, each linked. Shown in the card control on the form or in a side pane.",
   "key": "account-card",
   "name": "Account card",
   "outputType": "card",

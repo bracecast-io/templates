@@ -4,7 +4,7 @@
     "table": "incident"
   },
   "category": "prompt-context",
-  "description": "A support case as context for an AI assistant: instructions and the case’s facts as a cached start, then the email conversation, newest kept within its budget. About 1,000 tokens for a typical case.",
+  "description": "A support case as context for an AI assistant: instructions and facts as a cached start, then the newest emails within a budget. About 1,000 tokens.",
   "key": "case-summary",
   "name": "Case summary context",
   "outputType": "text",

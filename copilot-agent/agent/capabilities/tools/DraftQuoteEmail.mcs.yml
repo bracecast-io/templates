@@ -33,6 +33,30 @@ toolInputs:
       type: "{\"type\":\"boolean\"}"
       defaultValue: false
 
+  # Every input left out of this list is Fill with AI. Recipients are fixed
+  # to no value (null) so the model can't address the draft: a person adds
+  # them. An empty list ([]) makes Dataverse refuse the call.
+  - name: item.To
+    displayName: To
+    value:
+      kind: ValueReference
+      type: "{\"type\":\"array\"}"
+      defaultValue: "null"
+
+  - name: item.Cc
+    displayName: Cc
+    value:
+      kind: ValueReference
+      type: "{\"type\":\"array\"}"
+      defaultValue: "null"
+
+  - name: item.Bcc
+    displayName: Bcc
+    value:
+      kind: ValueReference
+      type: "{\"type\":\"array\"}"
+      defaultValue: "null"
+
   - name: item.RecordId
     displayName: RecordId
     description: The quote's ID (a GUID) from Find quote. Required.
